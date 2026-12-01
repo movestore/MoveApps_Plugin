@@ -102,7 +102,7 @@ rest of this step.
 Otherwise, briefly explain the two options in plain language, so that a
 user who does not know MoveApps can choose:
 
-**MoveApps R App (runs once with fixed settings)**
+**MoveApps R Function App (runs once with fixed settings)**
 - How it works: the user chooses the settings in the MoveApps settings
   menu before the Workflow runs. The App then runs automatically and
   passes its result to the next App and/or saves files (e.g. CSV, PDF).
@@ -127,7 +127,7 @@ Then give a recommendation with a one-sentence reason based on the
 answers from **Understand the request**:
 
 - main result is processed data for later Apps, or files produced with
-  fixed settings → recommend the **R App** (`convert-r-to-moveapp`);
+  fixed settings →  recommend the **R Function App** (`convert-r-to-moveapp`);
 - main result is something to look at and explore (maps, plots, tables),
   or the user wants to try different settings → recommend the
   **Shiny App** (`convert-shiny-to-moveapp`).
@@ -152,40 +152,32 @@ Before writing code, summarize:
 - the main packages (use `move2` and `sf`; do not use `move` or `sp`).
 
 Ask the user to confirm or correct it. Do not write code before confirmation.
-
 ### Step 6. Write the analysis as plain R code
 
-- Write the core analysis as a plain R script, **without** the MoveApps
-  structure (no `rFunction`, no `shinyModule`, no `appspec.json`). The
-  converter skill adds that.
-- At the top of the script, load a MoveApps template test dataset, e.g.
-  `data <- readRDS("./data/raw/input1_move2loc_LatLon.rds")`, so the user can
-  run it.
-- Put all user-configurable values in clearly named variables at the top of
-  the script, using the setting IDs agreed in Step 5.
-- Keep the code short, readable and commented in plain language.
-- Follow the MoveApps coding rules: do not assume `EPSG:4326`, keep
-  timestamps in UTC in the output, do not hard-code column names or local
-  paths, and do not silently drop or reorder observations.
-- For a Shiny App, write only the analysis and plotting code; describe the
-  planned screen in words. The Shiny converter builds the UI.
-- Explain briefly what each part of the script does.
-- Ask the user: "Do you want to test the script locally on data before it
-  is converted into a MoveApps App?"
+- Before writing the script, ask the user: "Do you want to test the script
+  locally on data before it is converted into a MoveApps App?"
   - **Yes:** ask what data they want to use and in which format (e.g.
     Movebank CSV, other CSV, `.rds`, a Movebank study). If they have no
     data, suggest the test datasets in the `data/raw/` folder of the
     matching MoveApps template. Add a short loading block at the top of the
     script, marked `# --- Load test data ---`, that reads their data into
     `data` with code suited to its format, and checks that `data` has the
-    agreed input type. Never ask for a Movebank password. Ask the user to
-    run the script and check the results. Do not run it yourself. If the
-    user reports errors or unexpected results, fix the script and show it
-    again. Continue only when the user confirms the script works as
-    intended.
-  - **No:** skip the local test. Tell the user in one sentence that the
-    code has not been run yet, and that the App can be tested later with
-    the MoveApps template and `sdk.R`. Then continue.
+    agreed input type. Never ask for a Movebank password. After showing the
+    script, ask the user to run it and check the results. Do not run it
+    yourself. If the user reports errors or unexpected results, fix the
+    script and show it again. Continue only when the user confirms the
+    script works as intended.
+  - **No:** skip the local test. After showing the script, tell the user in
+    one sentence that the code has not been run yet, and that the App can
+    be tested later with the MoveApps template and `sdk.R`. Ask the user to
+    read the script and confirm it does what they want, then continue.
+
+Besides moving the block, the new text changes four phrases so they fit the new position:
+- "Before writing the script, ask the user"
+- "After showing the script, ask the user to run it"
+- "After showing the script, tell the user"
+- "the code has not been run yet" is now part of the "After showing the script" sentence in the No branch
+
 
 ### Step 7. Hand over
 
