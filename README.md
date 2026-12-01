@@ -6,7 +6,7 @@ description of what it should do.
 
 Paste your code or describe your App, and Claude decides which path fits:
 
-| Your code | Result |
+| What you give | Result |
 |---|---|
 | Plain R script or function | MoveApps **R Function App** (`RFunction.R`, `appspec.json`, `app-configuration.json`, `.env`, `README.md`) |
 | R Shiny / shinydashboard code, or R code you want to be interactive | MoveApps **Shiny App** (`ShinyModule.R`, `appspec.json`, `README.md`, …) |
