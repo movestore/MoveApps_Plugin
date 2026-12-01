@@ -18,6 +18,9 @@ the chat.
 
 **User choices**
 
+- Follow the steps in order. Ask each question only in the step where it
+  belongs, and wait for the answer before moving to the next step. Never
+  put questions from different steps into the same question box.
 - When a question has a small set of known options, present them as a
   single-choice selection, similar to radio buttons.
 - Include `Other` with a free-text field only when an alternative answer
