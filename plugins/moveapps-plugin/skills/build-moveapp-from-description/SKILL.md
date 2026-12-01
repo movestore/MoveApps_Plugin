@@ -152,6 +152,8 @@ Before writing code, summarize:
 - the main packages (use `move2` and `sf`; do not use `move` or `sp`).
 
 Ask the user to confirm or correct it. Do not write code before confirmation.
+
+
 ### Step 6. Write the analysis as plain R code
 
 - Before writing the script, ask the user: "Do you want to test the script
@@ -171,13 +173,20 @@ Ask the user to confirm or correct it. Do not write code before confirmation.
     one sentence that the code has not been run yet, and that the App can
     be tested later with the MoveApps template and `sdk.R`. Ask the user to
     read the script and confirm it does what they want, then continue.
-
-Besides moving the block, the new text changes four phrases so they fit the new position:
-- "Before writing the script, ask the user"
-- "After showing the script, ask the user to run it"
-- "After showing the script, tell the user"
-- "the code has not been run yet" is now part of the "After showing the script" sentence in the No branch
-
+- Write the core analysis as a plain R script, **without** the MoveApps
+  structure (no `rFunction`, no `shinyModule`, no `appspec.json`). The
+  converter skill adds that.
+- The script starts from an object called `data` of the agreed input type.
+- Put all user-configurable values in clearly named variables at the top of
+  the script, using the setting IDs agreed in Step 5.
+- Keep the code short, readable and commented in plain language.
+- Follow the MoveApps coding rules: do not assume `EPSG:4326`, keep
+  timestamps in UTC in the output, do not hard-code column names or local
+  paths (except in the `# --- Load test data ---` block, which the
+  converter removes), and do not silently drop or reorder observations.
+- For a Shiny App, write only the analysis and plotting code; describe the
+  planned screen in words. The Shiny converter builds the UI.
+- Explain briefly what each part of the script does.
 
 ### Step 7. Hand over
 
