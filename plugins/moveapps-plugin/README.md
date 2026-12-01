@@ -21,7 +21,7 @@ For claude.ai or the Claude desktop app, see the
 
 | Skill | Used when |
 |---|---|
-| `moveapps-router` | Entry point. Reads your code and picks one converter below. |
+| `moveapps-router` | Entry point. Reads your code or description and picks one skill below. |
 | `convert-r-to-moveapp` | Plain R script or function → MoveApps R Function App |
 | `convert-shiny-to-moveapp` | R Shiny / shinydashboard code, or R code you want interactive → MoveApps Shiny App |
 | `build-moveapp-from-description` | No code, only a description → clarifies the request, writes the R code with you, then hands it to one of the converters |
