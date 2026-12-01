@@ -1,14 +1,16 @@
 # MoveApps_Plugin
 
 A Claude plugin that turns your existing **R** or **R Shiny** code into a
-[MoveApps](https://www.moveapps.org) App.
+[MoveApps](https://www.moveapps.org) App, or builds a new App from a
+description of what it should do. 
 
-Paste your code, and Claude decides which converter fits:
+Paste your code or describe your App, and Claude decides which path fits:
 
 | Your code | Result |
 |---|---|
 | Plain R script or function | MoveApps **R Function App** (`RFunction.R`, `appspec.json`, `app-configuration.json`, `.env`, `README.md`) |
 | R Shiny / shinydashboard code, or R code you want to be interactive | MoveApps **Shiny App** (`ShinyModule.R`, `appspec.json`, `README.md`, …) |
+| No code, only a description of the App | Claude asks a few questions, agrees the method with you, writes the R code, and then builds an **R Function App** or a **Shiny App** from it |
 
 ## Contents
 
@@ -135,6 +137,16 @@ Claude tells you which converter it chose and why, then guides you through
 the files step by step. If it can't tell whether your App should be
 interactive, it asks you once.
 
+If you don't have code yet, describe the App in your own words, for example:
+
+> I want an App that detects stopovers and shows them on a map.
+
+Claude asks what it needs to know (input data, results, settings), lets
+you choose the scientific method, and checks whether a similar App already
+exists in MoveApps. It then writes the analysis as R code for you to run on
+test data. When you confirm the results, it builds the App files from that
+code.
+
 ## Update
 
 ### In Claude Code
@@ -195,7 +207,8 @@ To hear about new versions, watch this repository on GitHub
   
 ## Roadmap
 
-This first version focuses on converting existing **R** and **R Shiny** code.
+This version converts existing **R** and **R Shiny** code and builds R-based
+Apps from a description.
 The following features are planned for future versions. They will be added to
 the same 'moveapps-plugin' plugin, so you get them with a normal update and don't
 need to install anything new:
@@ -203,11 +216,10 @@ need to install anything new:
 | Planned feature | What it will do |
 |---|---|
 | **Convert Python code** | Turn an existing Python script into a MoveApps App. |
-| **Build an App from a description** | Describe in plain text what your App should do and why (for example *"I want an App that detects stopovers and shows them on a map"*), and Claude builds it, without any existing code. |
 | **Check an App for correctness** | Review an existing MoveApps App against the MoveApps standards and point out what to fix before submitting it. |
 
-Until then, if you paste Python code or only describe an App, Claude will tell
-you that this isn't supported yet.
+Until then, if you paste Python code, Claude will tell you that this isn't
+supported yet.
 
 ## License
 
