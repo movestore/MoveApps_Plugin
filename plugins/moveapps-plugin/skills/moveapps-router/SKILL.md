@@ -123,7 +123,7 @@ Do not ask if the answer is already clear from the code or the request.
    "Your code uses `shinyApp()`, so I'll use the Shiny converter.").
 2. Write a short **hand-off brief** (one paragraph) with everything already
    known, so the next skill does not ask the user again. Include what applies:
-    - App type chosen (R Function App / Shiny App / Shinydashboard App);
+   - App type chosen (R Function App / Shiny App / Shinydashboard App);
      for a description without code, leave this open unless the user
      already said which type they want
    - Source: plain R code, R Shiny code, or a description without code
@@ -133,6 +133,6 @@ Do not ask if the answer is already clear from the code or the request.
    - Packages / libraries used
    - Settings the App user should be able to change
    - Anything else the user said (purpose, preferred App name, extra outputs …)
-3. Load the chosen skill and follow its instructions from the start, using
+4. Load the chosen skill and follow its instructions from the start, using
    the brief as already-answered context. From here on, that skill's rules
    apply; do not mix in instructions from the other skills.
