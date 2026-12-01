@@ -133,6 +133,6 @@ Do not ask if the answer is already clear from the code or the request.
    - Packages / libraries used
    - Settings the App user should be able to change
    - Anything else the user said (purpose, preferred App name, extra outputs …)
-4. Load the chosen skill and follow its instructions from the start, using
+3. Load the chosen skill and follow its instructions from the start, using
    the brief as already-answered context. From here on, that skill's rules
    apply; do not mix in instructions from the other skills.
