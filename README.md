@@ -108,6 +108,13 @@ Nothing to install beforehand: claude.ai fetches the marketplace itself.
 2. Add the plugin `moveapps-plugin`.
 3. Start a new chat, paste your R code, and ask for a MoveApp.
 
+> [!NOTE]
+> In **Chat**, Claude often cannot open some websites, such as the MoveApps
+> App list or the MoveApps documentation, or receives only part of them.
+> Claude then tells you, and asks you to open the link and paste or upload
+> the content. The plugin works best in **Cowork** or **Claude Code**,
+> where Claude can open these links itself.
+
 The plugin then also works in Cowork, and in Claude Code when you sign in with
 the same account. Use one way only: if you also install it with `/plugin` in
 Claude Code, that copy is used instead.
