@@ -1,7 +1,8 @@
 # moveapps-plugin (Claude plugin)
 
-Turns existing R or R Shiny code into a MoveApps App. Install it once, paste
-your code, and Claude picks the right converter.
+Turns existing R or R Shiny code into a MoveApps App, or builds a new App
+from your description. Install it once, paste your code or describe your
+App, and Claude picks the right path.
 
 
 ## Install
@@ -23,12 +24,15 @@ For claude.ai or the Claude desktop app, see the
 | `moveapps-router` | Entry point. Reads your code and picks one converter below. |
 | `convert-r-to-moveapp` | Plain R script or function → MoveApps R Function App |
 | `convert-shiny-to-moveapp` | R Shiny / shinydashboard code, or R code you want interactive → MoveApps Shiny App |
+| `build-moveapp-from-description` | No code, only a description → clarifies the request, writes the R code with you, then hands it to one of the converters |
 
 ## How it works
 
 `moveapps-router` checks your code for Shiny (`shinyApp(`, `ui <-`,
 `server <- function(input, output`, `moduleServer(`, `dashboardPage(` …) and
-whether you asked for something interactive. It then hands a short brief
+whether you asked for something interactive. If you give no code, only a
+description, it uses `build-moveapp-from-description`, which writes the R
+code with you first. It then hands a short brief
 (App type, input data, outputs, packages, settings) to the chosen converter,
 so you are not asked the same things twice.
 
