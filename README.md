@@ -147,6 +147,13 @@ exists in MoveApps. It then writes the analysis as R code for you to run on
 test data. When you confirm the results, it builds the App files from that
 code.
 
+
+  <p align="center">
+  <img width="432" height="700" alt="mermaid-diagram"
+       src="https://github.com/user-attachments/assets/234e679d-627b-4eb2-8e52-11e277ff5d56" />
+</p>
+
+
 ## Update
 
 ### In Claude Code
