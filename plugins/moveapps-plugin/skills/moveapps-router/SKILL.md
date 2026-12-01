@@ -123,7 +123,7 @@ Do not ask if the answer is already clear from the code or the request.
    "Your code uses `shinyApp()`, so I'll use the Shiny converter.").
 2. Write a short **hand-off brief** (one paragraph) with everything already
    known, so the next skill does not ask the user again. Include what applies:
-    - App type chosen (R Function App / Shiny App / Shinydashboard App);
+   - App type chosen (R Function App / Shiny App / Shinydashboard App);
      for a description without code, leave this open unless the user
      already said which type they want
    - Source: plain R code, R Shiny code, or a description without code

@@ -6,7 +6,7 @@ description of what it should do.
 
 Paste your code or describe your App, and Claude decides which path fits:
 
-| Your code | Result |
+| What you give | Result |
 |---|---|
 | Plain R script or function | MoveApps **R Function App** (`RFunction.R`, `appspec.json`, `app-configuration.json`, `.env`, `README.md`) |
 | R Shiny / shinydashboard code, or R code you want to be interactive | MoveApps **Shiny App** (`ShinyModule.R`, `appspec.json`, `README.md`, …) |
@@ -146,6 +146,13 @@ you choose the scientific method, and checks whether a similar App already
 exists in MoveApps. It then writes the analysis as R code for you to run on
 test data. When you confirm the results, it builds the App files from that
 code.
+
+
+  <p align="center">
+  <img width="432" height="700" alt="mermaid-diagram"
+       src="https://github.com/user-attachments/assets/234e679d-627b-4eb2-8e52-11e277ff5d56" />
+</p>
+
 
 ## Update
 

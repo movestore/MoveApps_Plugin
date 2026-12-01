@@ -12,11 +12,6 @@ of this plugin. It does **not** produce any MoveApps deliverable itself
 (`RFunction.R`, `ShinyModule.R`, `appspec.json`, `.env`, `README.md` …);
 the converter skill does that.
 
-  <p align="center">
-  <img width="432" height="700" alt="mermaid-diagram"
-       src="https://github.com/user-attachments/assets/234e679d-627b-4eb2-8e52-11e277ff5d56" />
-</p>
-
 **Output mode: text only, never files.** Do not use Write or Edit to create
 or modify files on disk. Show code in clearly labeled fenced code blocks in
 the chat.
