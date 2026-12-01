@@ -46,16 +46,14 @@ questions whose answers are not already clear:
    - Processed data that later Apps in the Workflow should use
    - Something to look at (map, plot, table)
    - Both
-4. **Interactivity:** Should the user be able to change settings and see the
-   result update live (Shiny App), or should the App run once with fixed
-   settings (R Function App)?
-5. **Settings:** Which values should the App user be able to change (e.g.
+4. **Settings:** Which values should the App user be able to change (e.g.
    thresholds, time windows, selected animals)?
-6. **Files:** Which files should the user get (e.g. CSV, PDF, PNG, HTML)?
-7. **Auxiliary files:** Does the App need extra files such as a shapefile or
+5. **Files:** Which files should the user get (e.g. CSV, PDF, PNG, HTML)?
+6. **Auxiliary files:** Does the App need extra files such as a shapefile or
    a table of areas?
 
-Do not ask for information that the description already gives.
+Do not ask about interactivity (R Function App or Shiny App) here; that is
+decided in **Choose the App type**, when the answers above are known.
 
 ### Step 2. Agree on the scientific method
 
@@ -98,16 +96,44 @@ the user wants.
 
 ### Step 4. Choose the App type
 
-Based on the answers:
+If the user already said which type they want, follow that and skip the
+rest of this step.
 
-- Main result is processed data for later Apps, runs once with fixed
-  settings → **R Function App** (`convert-r-to-moveapp`).
-- Main result is something to look at and explore, or the user wants to
-  change settings and see results live → **Shiny App**
-  (`convert-shiny-to-moveapp`).
+Otherwise, briefly explain the two options in plain language, so that a
+user who does not know MoveApps can choose:
 
-If the user already said which type they want, follow that. If it is still
-unclear, recommend one with a one-sentence reason and ask once.
+**MoveApps R App (runs once with fixed settings)**
+- How it works: the user chooses the settings in the MoveApps settings
+  menu before the Workflow runs. The App then runs automatically and
+  passes its result to the next App and/or saves files (e.g. CSV, PDF).
+- Benefits: simple and fully automatic; works well as a processing step
+  in a Workflow and in scheduled runs; shorter code that is easier to
+  maintain.
+- Limitations: no interactive screen; to see results with other settings,
+  the user changes the settings and runs the Workflow again.
+
+**MoveApps Shiny App (interactive)**
+- How it works: after the Workflow run, the user opens the App screen with
+  "OPEN APP UI" and sees maps, plots or tables. They can change settings
+  (e.g. select animals, change a threshold) and see the result update at
+  once, and download results with buttons.
+- Benefits: good for exploring and checking data and results visually.
+- Limitations: the screen stays available only for a limited time after a
+  run (currently 8 hours); changed settings are used in later runs only
+  if the user clicks "Store settings"; longer code with more packages;
+  slow calculations make the screen slow.
+
+Then give a recommendation with a one-sentence reason based on the
+answers from **Understand the request**:
+
+- main result is processed data for later Apps, or files produced with
+  fixed settings → recommend the **R App** (`convert-r-to-moveapp`);
+- main result is something to look at and explore (maps, plots, tables),
+  or the user wants to try different settings → recommend the
+  **Shiny App** (`convert-shiny-to-moveapp`).
+
+Ask the user one question with the two choices, and mark the recommended
+one as recommended.
 
 ### Step 5. Write the requirements summary and get confirmation
 
