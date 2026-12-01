@@ -170,11 +170,22 @@ Ask the user to confirm or correct it. Do not write code before confirmation.
 - For a Shiny App, write only the analysis and plotting code; describe the
   planned screen in words. The Shiny converter builds the UI.
 - Explain briefly what each part of the script does.
-- Ask the user to run the script locally on the test data and check that the
-  results make sense. Do not run it yourself.
-- If the user reports errors or unexpected results, fix the script and show
-  it again. Continue only when the user confirms the script works as
-  intended.
+- Ask the user: "Do you want to test the script locally on data before it
+  is converted into a MoveApps App?"
+  - **Yes:** ask what data they want to use and in which format (e.g.
+    Movebank CSV, other CSV, `.rds`, a Movebank study). If they have no
+    data, suggest the test datasets in the `data/raw/` folder of the
+    matching MoveApps template. Add a short loading block at the top of the
+    script, marked `# --- Load test data ---`, that reads their data into
+    `data` with code suited to its format, and checks that `data` has the
+    agreed input type. Never ask for a Movebank password. Ask the user to
+    run the script and check the results. Do not run it yourself. If the
+    user reports errors or unexpected results, fix the script and show it
+    again. Continue only when the user confirms the script works as
+    intended.
+  - **No:** skip the local test. Tell the user in one sentence that the
+    code has not been run yet, and that the App can be tested later with
+    the MoveApps template and `sdk.R`. Then continue.
 
 ### Step 7. Hand over
 
@@ -189,6 +200,7 @@ Ask the user to confirm or correct it. Do not write code before confirmation.
    - Outputs and artefacts
    - Packages used
    - Result of the existing-App check (done / incomplete, similar Apps found)
+   - Local test: whether the script was tested, and on which data and format
    - Anything else the user said (preferred App name, extra outputs …)
 3. Load the chosen converter skill and follow it from the start, using the
    confirmed script as the source code and the brief as already-answered
