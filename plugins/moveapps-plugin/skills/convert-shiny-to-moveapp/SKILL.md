@@ -121,6 +121,10 @@ the conversation:
   incomplete, tell the user again before continuing.
 - **Shiny inputs:** use the setting IDs, types and default values agreed in
   the brief as the Shiny input IDs. Do not rename them.
+- **Layout:** the layout (regular Shiny or `shinydashboard`) is agreed in
+  the brief. Do not propose switching it in **Suggest improvements**.
+- **Template:** the user has already set up the template named in the
+  brief. Do not give template setup instructions again.  
 
 All other steps apply as usual, starting with **Choose the App name**.
 
