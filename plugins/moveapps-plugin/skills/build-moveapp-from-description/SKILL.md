@@ -148,8 +148,8 @@ Before writing code, summarize:
 - the input IO type and the output IO type (they do not have to be the same);
 - the user-configurable settings, each with a proposed `id`, type and
   default value, and where the default comes from;
-- for a Shiny App, the planned screen: main outputs (map, plot, table) and
-  controls;
+- for a Shiny App, the planned screen: main outputs (map, plot, table),
+  controls, and the layout: regular Shiny or a dashboard (`shinydashboard`);
 - the files (artefacts) the App produces;
 - auxiliary files, if any;
 - the main packages (use `move2` and `sf`; do not use `move` or `sp`).
@@ -164,10 +164,10 @@ writing any code.
 1. Give the user the link to the official template for the chosen App type:
    - R Function App:
      [Template_R_Function_App](https://github.com/movestore/Template_R_Function_App)
-   - Shiny App:
+   - Shiny App with a regular layout:
      [Template_R_Shiny_App](https://github.com/movestore/Template_R_Shiny_App)
-     (if a dashboard layout is chosen later, the Shiny converter switches to
-     [Template_R_Shinydashboard_App](https://github.com/movestore/Template_R_Shinydashboard_App))
+   - Shiny App with a dashboard layout:
+     [Template_R_Shinydashboard_App](https://github.com/movestore/Template_R_Shinydashboard_App)
 2. Explain in one or two sentences why it is needed: the template contains
    the MoveApps SDK (`sdk.R`) for running the App locally, test datasets in
    `data/raw/`, and the project structure. Claude gives the App files in the
@@ -180,16 +180,20 @@ writing any code.
      repository to be published in MoveApps.
    - **GitHub only, for now:** create the repository with
      **Use this template → Create a new repository**, and download it to the
-     computer later.
+     computer later. Tell the user they need a local copy (clone or ZIP)
+     before they can test the script locally or run the App with `sdk.R`.
    - **Download ZIP:** on the template page, click **Code → Download ZIP**,
      unzip it, and open the folder in RStudio. Tell the user they will still
      need their own GitHub repository before publishing the App.
    - **I already have the template:** skip the instructions.
-4. Give the user only the instructions for the option they chose. For
-   further setup, refer to the official
+4.  Give the user only the instructions for the option they chose. If they
+   create a new repository, tell them a working name is fine (e.g.
+   `my-stopover-app`): the App's final name is chosen later, and the
+   repository can be renamed in its GitHub **Settings**.
+   For further setup, refer to the official
    [MoveApps documentation](https://docs.moveapps.org/#/create_app). Do not
    invent setup commands that are not in the template or the documentation.
-5. Do not run git commands or create repositories for the user. Never ask
+6. Do not run git commands or create repositories for the user. Never ask
    for a GitHub password or token.
 
 
@@ -200,7 +204,8 @@ writing any code.
   - **Yes:** ask what data they want to use and in which format (e.g.
     Movebank CSV, other CSV, `.rds`, a Movebank study). If they have no
     data, suggest the test datasets in the `data/raw/` folder of the
-    template they set up in Step 6. Add a short loading block at the top of the
+    template they set up in Step 6. If they chose **GitHub only** and have
+    no local copy yet, ask them to clone or download it first. Add a short loading block at the top of the
     script, marked `# --- Load test data ---`, that reads their data into
     `data` with code suited to its format, and checks that `data` has the
     agreed input type. Never ask for a Movebank password. After showing the
@@ -235,6 +240,7 @@ writing any code.
      confirmed by the user
    - App type (R Function App / Shiny App)
    - Purpose and the agreed method
+   - For a Shiny App: the agreed layout (regular Shiny or `shinydashboard`)
    - Input IO type and output IO type
    - Settings with their agreed IDs, types and default values
    - Outputs and artefacts
