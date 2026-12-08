@@ -156,15 +156,51 @@ Before writing code, summarize:
 
 Ask the user to confirm or correct it. Do not write code before confirmation.
 
+### Step 6. Set up the MoveApps template
 
-### Step 6. Write the analysis as plain R code
+Do this after the user has confirmed the requirements summary, before
+writing any code.
+
+1. Give the user the link to the official template for the chosen App type:
+   - R Function App:
+     [Template_R_Function_App](https://github.com/movestore/Template_R_Function_App)
+   - Shiny App:
+     [Template_R_Shiny_App](https://github.com/movestore/Template_R_Shiny_App)
+     (if a dashboard layout is chosen later, the Shiny converter switches to
+     [Template_R_Shinydashboard_App](https://github.com/movestore/Template_R_Shinydashboard_App))
+2. Explain in one or two sentences why it is needed: the template contains
+   the MoveApps SDK (`sdk.R`) for running the App locally, test datasets in
+   `data/raw/`, and the project structure. Claude gives the App files in the
+   chat; the user copies them into their copy of the template.
+3. Ask the user one question: "How do you want to get the template?"
+   - **GitHub and RStudio (recommended):** on the template page, click
+     **Use this template → Create a new repository**. Then in RStudio choose
+     **File → New Project → Version Control → Git** and paste the URL of the
+     new repository. Recommended because the App needs its own GitHub
+     repository to be published in MoveApps.
+   - **GitHub only, for now:** create the repository with
+     **Use this template → Create a new repository**, and download it to the
+     computer later.
+   - **Download ZIP:** on the template page, click **Code → Download ZIP**,
+     unzip it, and open the folder in RStudio. Tell the user they will still
+     need their own GitHub repository before publishing the App.
+   - **I already have the template:** skip the instructions.
+4. Give the user only the instructions for the option they chose. For
+   further setup, refer to the official
+   [MoveApps documentation](https://docs.moveapps.org/#/create_app). Do not
+   invent setup commands that are not in the template or the documentation.
+5. Do not run git commands or create repositories for the user. Never ask
+   for a GitHub password or token.
+
+
+### Step 7. Write the analysis as plain R code
 
 - Before writing the script, ask the user: "Do you want to test the script
   locally on data before it is converted into a MoveApps App?"
   - **Yes:** ask what data they want to use and in which format (e.g.
     Movebank CSV, other CSV, `.rds`, a Movebank study). If they have no
     data, suggest the test datasets in the `data/raw/` folder of the
-    matching MoveApps template. Add a short loading block at the top of the
+    template they set up in Step 6. Add a short loading block at the top of the
     script, marked `# --- Load test data ---`, that reads their data into
     `data` with code suited to its format, and checks that `data` has the
     agreed input type. Never ask for a Movebank password. After showing the
@@ -191,7 +227,7 @@ Ask the user to confirm or correct it. Do not write code before confirmation.
   planned screen in words. The Shiny converter builds the UI.
 - Explain briefly what each part of the script does.
 
-### Step 7. Hand over
+### Step 8. Hand over
 
 1. Tell the user in one line which converter you will now use and why.
 2. Write a short **hand-off brief** (one paragraph) with:
@@ -205,6 +241,7 @@ Ask the user to confirm or correct it. Do not write code before confirmation.
    - Packages used
    - Result of the existing-App check (done / incomplete, similar Apps found)
    - Local test: whether the script was tested, and on which data and format
+   - Template: which template the user set up, and how (GitHub and RStudio, GitHub only, ZIP, or already had it)
    - Anything else the user said (preferred App name, extra outputs …)
 3. Load the chosen converter skill and follow it from the start, using the
    confirmed script as the source code and the brief as already-answered
