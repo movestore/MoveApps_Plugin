@@ -186,14 +186,14 @@ writing any code.
      unzip it, and open the folder in RStudio. Tell the user they will still
      need their own GitHub repository before publishing the App.
    - **I already have the template:** skip the instructions.
-4.  Give the user only the instructions for the option they chose. If they
+4. Give the user only the instructions for the option they chose. If they
    create a new repository, tell them a working name is fine (e.g.
    `my-stopover-app`): the App's final name is chosen later, and the
    repository can be renamed in its GitHub **Settings**.
    For further setup, refer to the official
    [MoveApps documentation](https://docs.moveapps.org/#/create_app). Do not
    invent setup commands that are not in the template or the documentation.
-6. Do not run git commands or create repositories for the user. Never ask
+5. Do not run git commands or create repositories for the user. Never ask
    for a GitHub password or token.
 
 
@@ -205,7 +205,8 @@ writing any code.
     Movebank CSV, other CSV, `.rds`, a Movebank study). If they have no
     data, suggest the test datasets in the `data/raw/` folder of the
     template they set up in Step 6. If they chose **GitHub only** and have
-    no local copy yet, ask them to clone or download it first. Add a short loading block at the top of the
+    no local copy yet, ask them to clone or download it first.
+    Add a short loading block at the top of the
     script, marked `# --- Load test data ---`, that reads their data into
     `data` with code suited to its format, and checks that `data` has the
     agreed input type. Never ask for a Movebank password. After showing the
@@ -214,9 +215,9 @@ writing any code.
     script and show it again. Continue only when the user confirms the
     script works as intended.
   - **No:** skip the local test. After showing the script, tell the user in
-    one sentence that the code has not been run yet,and that the App can
-    be tested later with `sdk.R` in the template they set up in Step 6. Ask the user to
-    read the script and confirm it does what they want, then continue.
+    one sentence that the code has not been run yet, and that the App can
+    be tested later with `sdk.R` in the template they set up in Step 6.
+    Ask the user to read the script and confirm it does what they want, then continue.
 - Write the core analysis as a plain R script, **without** the MoveApps
   structure (no `rFunction`, no `shinyModule`, no `appspec.json`). The
   converter skill adds that.
