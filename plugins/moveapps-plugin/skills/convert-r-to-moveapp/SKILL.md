@@ -103,6 +103,8 @@ the conversation:
   incomplete, tell the user again before continuing.
 - **Settings:** use the setting IDs, types and default values agreed in
   the brief. Do not rename them.
+- **Template:** the user has already set up the template named in the
+  brief. Do not give template setup instructions again.  
 
 All other steps apply as usual, starting with **Choose the App name**.
 
