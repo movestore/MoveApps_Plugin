@@ -170,7 +170,7 @@ writing any code.
      [Template_R_Shinydashboard_App](https://github.com/movestore/Template_R_Shinydashboard_App)
 2. Explain in one or two sentences why it is needed: the template contains
    the MoveApps SDK (`sdk.R`) for running the App locally, test datasets in
-   `data/raw/`, and the project structure. Claude gives the App files in the
+   `data/raw/`, and the project structure. You give the App files in the
    chat; the user copies them into their copy of the template.
 3. Ask the user one question: "How do you want to get the template?"
    - **GitHub and RStudio (recommended):** on the template page, click
@@ -214,8 +214,8 @@ writing any code.
     script and show it again. Continue only when the user confirms the
     script works as intended.
   - **No:** skip the local test. After showing the script, tell the user in
-    one sentence that the code has not been run yet, and that the App can
-    be tested later with the MoveApps template and `sdk.R`. Ask the user to
+    one sentence that the code has not been run yet,and that the App can
+    be tested later with `sdk.R` in the template they set up in Step 6. Ask the user to
     read the script and confirm it does what they want, then continue.
 - Write the core analysis as a plain R script, **without** the MoveApps
   structure (no `rFunction`, no `shinyModule`, no `appspec.json`). The
@@ -247,7 +247,8 @@ writing any code.
    - Packages used
    - Result of the existing-App check (done / incomplete, similar Apps found)
    - Local test: whether the script was tested, and on which data and format
-   - Template: which template the user set up, and how (GitHub and RStudio, GitHub only, ZIP, or already had it)
+   - Template: which template the user set up, and how (GitHub and
+     RStudio, GitHub only, ZIP, or already had it)
    - Anything else the user said (preferred App name, extra outputs …)
 3. Load the chosen converter skill and follow it from the start, using the
    confirmed script as the source code and the brief as already-answered
