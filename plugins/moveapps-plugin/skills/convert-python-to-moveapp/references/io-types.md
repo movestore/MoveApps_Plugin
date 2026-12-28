@@ -54,11 +54,3 @@ Read [IO types for Python](https://docs.moveapps.org/#/IO_types?id=io-types-for-
   passes the input data on unchanged.
 - If the App's data itself does not match any currently supported IO type, do not assign one automatically. Tell the user that a new IO type may need to be requested: [Requesting a new IO type](https://docs.moveapps.org/#/IO_types?id=requesting-a-new-io-type) and explain the process to the user.
 - For the technical requirements for adding a new Python IO type and adapting the Cargo Agent, read the [Python cargo agent README](https://github.com/movestore/cargo-agent-python/blob/main/README.md).
-
-What's new compared with the last version:
-- Translators in both directions, added automatically, with links to both Apps (your screenshot confirmed this).
-- "Currently every Workflow has to start with…", in the docs' own wording.
-- The Translator README facts:
-  - tracks with only one location are dropped;
-  - two timestamp columns (UTC and original time zone);
-  - an empty result causes an error in the next R App.
