@@ -158,10 +158,30 @@ test data. When you confirm the results, it builds the App files from that
 code.
 
 
-  <p align="center">
-  <img width="432" height="700" alt="mermaid-diagram"
-       src="https://github.com/user-attachments/assets/234e679d-627b-4eb2-8e52-11e277ff5d56" />
-</p>
+  
+```mermaid
+flowchart TD
+    U["What the user gives"] --> R{"moveapps-router"}
+
+    R -->|"R code"| RT{"Interactive?"}
+    R -->|"R Shiny code"| SH
+    R -->|"Description in words"| D
+    R -->|"Python code"| PY
+
+    D["build-moveapp-from-description<br/>Understand requirements<br/>Check existing Apps<br/>Agree on scientific method<br/>Check feasibility<br/>Generate and validate plain R code"]
+    D -->|"User-confirmed R code<br/>and hand-off brief"| RT
+
+    RT -->|"Non-interactive"| RF
+    RT -->|"Interactive"| SH
+
+    RF["convert-r-to-moveapp<br/>R Function App"]
+    SH["convert-shiny-to-moveapp<br/>Shiny App"]
+    PY["convert-python-to-moveapp<br/>Python App"]
+
+    RF --> RFD["RFunction.R<br/>appspec.json<br/>app-configuration.json<br/>.env<br/>README.md"]
+    SH --> SHD["ShinyModule.R<br/>appspec.json<br/>app-configuration.json<br/>README.md"]
+    PY --> PYD["app/app.py<br/>environment.yml<br/>appspec.json<br/>app-configuration.json<br/>.env<br/>tests/app/test_app.py<br/>README.md"]
+```
 
 
 ## Update
