@@ -479,6 +479,12 @@ Then tell the user how to create the Conda environment, as described in
 `python sdk.py` to check that the setup works, as in
 [Step 3](https://docs.moveapps.org/#/create_py_app?id=step-3-ensure-that-our-template-runs-properly-on-your-system).
 
+
+`APP_NAME` is the user's own name for the environment; it replaces the
+`name:` in `environment.yml`, which stays unchanged. In PyCharm, tell the user
+to select this Conda environment as the interpreter (bottom right of the
+window), and always to run `sdk.py`, not `app/app.py`.
+
 For anything else, refer to the official
 [Manage your MoveApps Apps with GitHub and PyCharm](https://docs.moveapps.org/#/manage_Pyapp_github)
 page. Do not run git or conda commands, and do not create repositories for the
@@ -725,6 +731,11 @@ it before presenting the result.
 If resolving the inconsistency also requires changing an earlier deliverable,
 do not silently regenerate that deliverable unless the user requested it.
 Tell the user which earlier deliverable needs to be updated.
+
+If you can run commands and the user's template folder and Conda environment
+are available, offer to run `python sdk.py` and the unit tests for them. Run
+them only if the user agrees, and report the real results. Never say that the
+App was tested if it was not.
 
 Finally, present only the deliverable or deliverables requested by the user,
 each in its own clearly labeled fenced code block.
