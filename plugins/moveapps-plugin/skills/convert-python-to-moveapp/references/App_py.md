@@ -143,9 +143,13 @@ the requirements of the IO type used by the App.
         values must be the same as the `appspec.json` defaults.
       - `data` cannot be a setting `id`.
       - Convert setting values to the type the code needs: parse `INSTANT`
-        settings (format `yyyy-mm-ddTHH:MM:SSZ`, UTC) into time-zone-aware
-        timestamps, split comma-separated multi-value settings into lists (and
-        convert to numbers where needed), and handle empty values explicitly.
+        settings (ISO 8601, UTC, with or without milliseconds, e.g.
+        `2017-04-01T11:00:00.000Z` or `2017-04-01T11:00:00Z`) into
+        time-zone-aware timestamps with `pandas.to_datetime(value, utc=True)`,
+        not with a fixed format string; split comma-separated `STRING`
+        settings into lists (and convert to numbers where needed); and handle
+        empty values explicitly. `MULTI_SELECTION` settings already arrive as
+        a `list` (`[]` when nothing is selected); do not split them.
       - Do not log the whole `config` (the template's `Welcome to the {config}`
         line). For `SECRET` settings, read the value with `config["<id>"]` like
         any other setting, but never log it, write it to an artefact or put it
