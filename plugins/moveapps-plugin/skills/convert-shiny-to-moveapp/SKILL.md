@@ -306,7 +306,8 @@ Rules:
 - Do not change the scientific meaning of the App unless the user explicitly approves it.
 - New user-configurable options must be implemented as Shiny inputs.
 - Suggest only features compatible with MoveApps.
-- Present the suggestions as a numbered list and let the user choose all, some, or none.
+- Present the suggestions as one numbered list, ordered from most to least
+  important, and let the user choose all, some, or none.
 - Treat accepted suggestions as part of the agreed App design in later steps.
 - If the user chooses none, continue with the original App behavior.
 
@@ -373,6 +374,11 @@ Before conversion, identify important issues such as:
      - global state such as objects modified with `<<-`, or hard-coded IDs in
   JavaScript/CSS that may break when the code becomes a module (only for
   R Shiny code).
+
+Also check the code, by reading it, for errors, bugs and wrong results, e.g.
+wrong calculations, units, projections or time zones, tracks mixed together,
+and missing or empty data that is not handled. Report the problems from most
+to least important, each with a proposed fix.
 
 If important issues exist, explain them to the user before converting the code. Recommend the changes needed and, when useful, show revised code snippets and explain what they do.
 
