@@ -243,6 +243,7 @@ Also check the code, by reading it, for:
    empty data that is not handled.
 2. **Efficiency:** repeated or unnecessary calculations, slow loops, and
    unnecessary copies of large data.
+
 Report the problems from most to least important, each with a proposed fix.
 Then suggest useful additional options, if any, in a separate list in the same
 order. Include only the options the user accepts in the conversion plan.
