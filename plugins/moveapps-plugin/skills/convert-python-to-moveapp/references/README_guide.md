@@ -13,7 +13,7 @@
   3. Do not invent or guess a repository URL.
   4. After generating the README, inform the user that the repository URL still needs to be added if it was unavailable.
 - **Description** (the text under `## Description`): one or two sentences
-  saying what the App does. Use the same text as `description` in
+  saying what the App does. Tell the user to use the same text as `description` in
   `appspec.json`, because it may also be used as the App description when the
   App is submitted to MoveApps.
 - **Documentation** (the text directly under `## Documentation`, before
@@ -61,7 +61,7 @@
 - Before finalizing, verify that:
   - the App title is present and follows the **Title Case without hyphens** convention;
   - the `Github repository:` line is present and is either filled with the user-provided repository URL or correctly left blank, with no template placeholder remaining;
-  - the text under **Description** is the same as `description` in `appspec.json`;
+  - the text under **Description** is one or two sentences and says what the App does;
   - all required sections in the template are present;
   - the optional **Technical details** section is included when sufficient implementation information is available;
   - the text under **Documentation** contains no library, function or method
