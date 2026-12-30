@@ -236,6 +236,17 @@ Before conversion, identify issues such as:
   notebook-only commands such as `%matplotlib` or `!pip install`);
 - code whose behavior does not match the user's stated App goal.
 
+Also check the code, by reading it, for:
+
+1. **Correctness:** errors, bugs and wrong results, e.g. wrong calculations,
+   units, projections or time zones, tracks mixed together, and missing or
+   empty data that is not handled.
+2. **Efficiency:** repeated or unnecessary calculations, slow loops, and
+   unnecessary copies of large data.
+Report the problems from most to least important, each with a proposed fix.
+Then suggest useful additional options, if any, in a separate list in the same
+order. Include only the options the user accepts in the conversion plan.
+  
 If important issues exist, explain them to the user before converting the
 code.
 
