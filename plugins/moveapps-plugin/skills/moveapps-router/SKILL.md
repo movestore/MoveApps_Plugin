@@ -45,8 +45,6 @@ live map, dashboard, "the user should be able to choose …").
 | Plain R code (script or functions, no Shiny), and the user asks for a non-interactive App, or the code only processes data (filter, compute, add columns) | `convert-r-to-moveapp` |
 | Plain R code (script or functions, no Shiny) that produces plots or maps, and the user only says "make it an App" | Recommend one and ask once (see below) |
 | A description of an App in words, without any code | `build-moveapp-from-description` |
-| A description of an App in words, without any code | `build-moveapp-from-description` |
-add these two rows directly below it, with no empty line in between:
 | Python code (script, functions or notebook), non-interactive | `convert-python-to-moveapp` |
 | Python code that is interactive (Dash, Streamlit, ipywidgets …) or the user asks for an interactive App | `convert-python-to-moveapp` (it explains that interactive Python Apps are not possible yet and offers the options) |
 A plain script without any function is normal input. Never ask the user to
@@ -134,7 +132,7 @@ Do not ask if the answer is already clear from the code or the request.
    "Your code uses `shinyApp()`, so I'll use the Shiny converter.").
 2. Write a short **hand-off brief** (one paragraph) with everything already
    known, so the next skill does not ask the user again. Include what applies:
-   - App type chosen (R Function App / Shiny App / Shinydashboard App);App type chosen (R Function App / Shiny App / Shinydashboard App / Python App);
+   - App type chosen (R Function App / Shiny App / Shinydashboard App / Python App);
      for a description without code, leave this open unless the user
      already said which type they want
    - Source: plain R code, R Shiny code, Python code, or a description without code
