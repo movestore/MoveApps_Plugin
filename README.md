@@ -3,6 +3,7 @@
 A Claude plugin that turns your existing **R**, **R Shiny** or **Python** code
 into a [MoveApps](https://www.moveapps.org) App, or builds a new App from a
 description of what it should do.
+
 Paste your code or describe your App, and Claude decides which path fits:
 
 | What you give | Result |
@@ -143,6 +144,7 @@ Paste your code and say what you want, for example:
 Claude tells you which converter it chose and why, then guides you through
 the files step by step. If it can't tell whether your App should be
 interactive, it asks you once.
+
 Python code becomes a MoveApps Python App. Interactive Python Apps are not
 possible in MoveApps yet; if your Python code is interactive, Claude explains
 the options.
