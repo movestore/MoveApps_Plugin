@@ -47,6 +47,7 @@ live map, dashboard, "the user should be able to choose …").
 | A description of an App in words, without any code | `build-moveapp-from-description` |
 | Python code (script, functions or notebook), non-interactive | `convert-python-to-moveapp` |
 | Python code that is interactive (Dash, Streamlit, ipywidgets …) or the user asks for an interactive App | `convert-python-to-moveapp` (it explains that interactive Python Apps are not possible yet and offers the options) |
+
 A plain script without any function is normal input. Never ask the user to
 rewrite their script as a function first.
 
