@@ -54,7 +54,7 @@ App behaviour:
    `test_app_returns_input` as the example.
 6. **Artefacts**, if the App creates files: the expected files exist in
    `tests/resources/output/` after the run.
-7. **Auxiliary files**, if the App uses a `USER_APP_FILE` setting: put a small
+7. **Auxiliary files**, if the App uses a `USER_FILE` setting: put a small
    test file in `tests/resources/<folder>/provided-app-files/<setting id>/`,
    and set `USER_APP_FILE_HOME_DIR` to `tests/resources/<folder>` in the test,
    as the SDK tests in `tests/sdk/test_moveapps_io_user_file.py` do. Never use
