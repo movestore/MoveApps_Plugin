@@ -24,6 +24,7 @@ Follow the current documentation for that type:
   - [Date selection](https://docs.moveapps.org/#/appspec/current/settings/timestamp) and [Example](https://docs.moveapps.org/#/appspec/current/settings/timestamp?id=example).
   - [Radiobuttons](https://docs.moveapps.org/#/appspec/current/settings/radiobuttons) and [Example](https://docs.moveapps.org/#/appspec/current/settings/radiobuttons?id=example).
   - [Checkboxes](https://docs.moveapps.org/#/appspec/current/settings/checkbox) and [Example](https://docs.moveapps.org/#/appspec/current/settings/checkbox?id=example).
+  - [Multi selection](https://docs.moveapps.org/#/appspec/current/settings/multi_selection) and [Example](https://docs.moveapps.org/#/appspec/current/settings/multi_selection?id=example). In R the App receives a character vector of the selected option values, or `list()` when nothing is selected. Use `%in%` or `length()` to work with it; do not check it with `is.character()`.
   - [Dropdown](https://docs.moveapps.org/#/appspec/current/settings/dropdown) and [Example](https://docs.moveapps.org/#/appspec/current/settings/dropdown?id=example).
   - [Passwords](https://docs.moveapps.org/#/appspec/current/settings/secret) and [Example](https://docs.moveapps.org/#/appspec/current/settings/secret?id=example).
   - [Auxiliary/user files](https://docs.moveapps.org/#/appspec/current/settings/user_file).

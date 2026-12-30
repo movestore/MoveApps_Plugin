@@ -55,6 +55,7 @@ App; the names below are placeholders.
    # override app-configuration with personal tokens
    load_dotenv(dotenv_path="./myPersonalPasswords.env")
    parsed["<setting id>"] = os.getenv("<VARIABLE_NAME>")
+    ```
    load_dotenv and os are already imported in this file. Check the current
    method in the user's template before giving the change, and do not change
    anything else in the SDK.
