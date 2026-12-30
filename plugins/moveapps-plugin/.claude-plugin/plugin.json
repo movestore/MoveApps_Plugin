@@ -1,12 +1,12 @@
 {
   "name": "moveapps-plugin",
   "version": "1.0.0",
-  "description": "Build MoveApps Apps with Claude. Paste your R or R Shiny code, or describe the App you want, and Claude picks the right path to turn it into a MoveApps App.",
+  "description": "Build MoveApps Apps with Claude. Paste your R, R Shiny or Python code, or describe the App you want, and Claude picks the right path to turn it into a MoveApps App.",
   "author": {
     "name": "MoveApps Development Team - Max Planck Institute of Animal Behavior - Germany"
   },
   "license": "MIT",
   "homepage": "https://www.moveapps.org",
   "repository": "https://github.com/movestore/MoveApps_Plugin",
-  "keywords": ["moveapps", "movebank", "animal-movement", "animal-behaviour", "r", "shiny"]
+  "keywords": ["moveapps", "movebank", "animal-movement", "animal-behaviour", "r", "shiny", "python", "movingpandas"]
 }

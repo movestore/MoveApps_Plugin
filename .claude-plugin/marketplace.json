@@ -12,7 +12,7 @@
     {
       "name": "moveapps-plugin",
       "source": "./plugins/moveapps-plugin",
-      "description": "Convert R or R Shiny code into a MoveApps App, or build one from a description."
+      "description": "Convert R, R Shiny or Python code into a MoveApps App, or build one from a description."
     }
   ]
 }

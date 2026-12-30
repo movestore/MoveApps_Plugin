@@ -1,8 +1,8 @@
 # MoveApps_Plugin
 
-A Claude plugin that turns your existing **R** or **R Shiny** code into a
-[MoveApps](https://www.moveapps.org) App, or builds a new App from a
-description of what it should do. 
+A Claude plugin that turns your existing **R**, **R Shiny** or **Python** code
+into a [MoveApps](https://www.moveapps.org) App, or builds a new App from a
+description of what it should do.
 
 Paste your code or describe your App, and Claude decides which path fits:
 
@@ -10,6 +10,7 @@ Paste your code or describe your App, and Claude decides which path fits:
 |---|---|
 | Plain R script or function | MoveApps **R Function App** (`RFunction.R`, `appspec.json`, `app-configuration.json`, `.env`, `README.md`) |
 | R Shiny / shinydashboard code, or R code you want to be interactive | MoveApps **Shiny App** (`ShinyModule.R`, `appspec.json`, `README.md`, …) |
+| Python script, functions or Jupyter notebook | MoveApps **Python App** (`app/app.py`, `environment.yml`, `appspec.json`, `app-configuration.json`, `.env`, `tests/app/test_app.py`, `README.md`) |
 | No code, only a description of the App | Claude asks a few questions, agrees the method with you, writes the R code, and then builds an **R Function App** or a **Shiny App** from it |
 
 ## Contents
@@ -92,8 +93,8 @@ installs the plugin from it.
 | In your terminal | `claude plugin install moveapps-plugin --marketplace movestore/MoveApps_Plugin` | v2.1.292 or later |
 
 To check that it works, start a new session and type
-`/moveapps-plugin:moveapps-router`, or just paste your R code and ask for a
-MoveApp.
+`/moveapps-plugin:moveapps-router`, or just paste your R or Python code and
+ask for a MoveApp.
 
 See [Install plugins](https://code.claude.com/docs/en/plugins/install) in the
 Claude Code documentation for more.
@@ -106,7 +107,7 @@ Nothing to install beforehand: claude.ai fetches the marketplace itself.
 1. Go to **Customize → Plugins → Add → Add marketplace** and enter
    `movestore/MoveApps_Plugin`.
 2. Add the plugin `moveapps-plugin`.
-3. Start a new chat, paste your R code, and ask for a MoveApp.
+3. Start a new chat, paste your R or Python code, and ask for a MoveApp.
 
 > [!NOTE]
 > In **Chat**, Claude often cannot open some websites, such as the MoveApps
@@ -138,11 +139,15 @@ An uploaded zip doesn't update by itself; see [Update](#update).
 
 Paste your code and say what you want, for example:
 
-> Make this a MoveApp: *(paste your R code)*
+> Make this a MoveApp: *(paste your R or Python code)*
 
 Claude tells you which converter it chose and why, then guides you through
 the files step by step. If it can't tell whether your App should be
 interactive, it asks you once.
+
+Python code becomes a MoveApps Python App. Interactive Python Apps are not
+possible in MoveApps yet; if your Python code is interactive, Claude explains
+the options.
 
 If you don't have code yet, describe the App in your own words, for example:
 
@@ -153,12 +158,18 @@ you choose the scientific method, and checks whether a similar App already
 exists in MoveApps. It then writes the analysis as R code for you to run on
 test data. When you confirm the results, it builds the App files from that
 code.
-
-
-  <p align="center">
-  <img width="432" height="700" alt="mermaid-diagram"
-       src="https://github.com/user-attachments/assets/234e679d-627b-4eb2-8e52-11e277ff5d56" />
-</p>
+  
+```mermaid
+flowchart TD
+    R{"moveapps-router"}
+    R -->|"R code"| RT{"Interactive?"}
+    R -->|"R Shiny code"| SH["convert-shiny-to-moveapp<br/>Shiny App"]
+    R -->|"Description"| D["build-moveapp-from-description<br/>writes R code with you"]
+    R -->|"Python code"| PY["convert-python-to-moveapp<br/>Python App"]
+    D --> RT
+    RT -->|"No"| RF["convert-r-to-moveapp<br/>R Function App"]
+    RT -->|"Yes"| SH
+```
 
 
 ## Update
@@ -221,19 +232,15 @@ To hear about new versions, watch this repository on GitHub
   
 ## Roadmap
 
-This version converts existing **R** and **R Shiny** code and builds R-based
-Apps from a description.
+This version converts existing **R**, **R Shiny** and **Python** code and
+builds R-based Apps from a description.
 The following features are planned for future versions. They will be added to
 the same 'moveapps-plugin' plugin, so you get them with a normal update and don't
 need to install anything new:
 
 | Planned feature | What it will do |
 |---|---|
-| **Convert Python code** | Turn an existing Python script into a MoveApps App. |
 | **Check an App for correctness** | Review an existing MoveApps App against the MoveApps standards and point out what to fix before submitting it. |
-
-Until then, if you paste Python code, Claude will tell you that this isn't
-supported yet.
 
 ## License
 
