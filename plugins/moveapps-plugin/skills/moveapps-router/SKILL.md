@@ -1,6 +1,6 @@
 ---
 name: moveapps-router
-description: "Entry point for MoveApps App development. Use this skill FIRST whenever the user mentions MoveApps or a MoveApp, pastes or attaches R or R Shiny code and wants it turned into a MoveApps App, or describes in words an App they want built. It inspects the request, picks exactly one specialised MoveApps skill, and hands over to it with a short brief so the user is not asked twice."
+description: "Entry point for MoveApps App development. Use this skill FIRST whenever the user mentions MoveApps or a MoveApp, pastes or attaches R, R Shiny or Python code and wants it turned into a MoveApps App, or describes in words an App they want built. It inspects the request, picks exactly one specialised MoveApps skill, and hands over to it with a short brief so the user is not asked twice."
 version: 1.0.0
 ---
 
@@ -28,8 +28,10 @@ of these it is:
 - **A description without code.** No code at all, only a description in
   words of an App the user wants (for example "I want an App that can
   detect stopovers and show them on a map").
-- **Something else.** Python code, or any other programming language
-  than R.
+- **Python code.** Signs: `import pandas`, `import geopandas`,
+  `import movingpandas`, `def …():`, `.py` or `.ipynb` files.
+- **Something else.** Code in any other programming language than R or
+  Python.
 
 Also note whether the user asks for something interactive (sliders, buttons,
 live map, dashboard, "the user should be able to choose …").
@@ -43,7 +45,10 @@ live map, dashboard, "the user should be able to choose …").
 | Plain R code (script or functions, no Shiny), and the user asks for a non-interactive App, or the code only processes data (filter, compute, add columns) | `convert-r-to-moveapp` |
 | Plain R code (script or functions, no Shiny) that produces plots or maps, and the user only says "make it an App" | Recommend one and ask once (see below) |
 | A description of an App in words, without any code | `build-moveapp-from-description` |
-
+| A description of an App in words, without any code | `build-moveapp-from-description` |
+add these two rows directly below it, with no empty line in between:
+| Python code (script, functions or notebook), non-interactive | `convert-python-to-moveapp` |
+| Python code that is interactive (Dash, Streamlit, ipywidgets …) or the user asks for an interactive App | `convert-python-to-moveapp` (it explains that interactive Python Apps are not possible yet and offers the options) |
 A plain script without any function is normal input. Never ask the user to
 rewrite their script as a function first.
 
@@ -91,18 +96,24 @@ If the user has code but it is not shown yet (e.g. "I have a script that
 description.
 
 
+### If the user gives Python code
+
+Use `convert-python-to-moveapp`. Do not recommend a Shiny App for Python
+code; interactive Python Apps are not possible in MoveApps yet, and the
+Python skill explains this to the user and offers the options.
+
 ### If the request is something else
 
-This plugin version converts existing **R** and **R Shiny** code, and builds
-R-based Apps from a description. If the user gives Python code (or code in
-another language than R), do not force it into one of the converters. Tell
-the user plainly, for example:
+This plugin version converts existing **R**, **R Shiny** and **Python**
+code, and builds R-based Apps from a description. If the user gives code in
+another language, do not force it into one of the converters. Tell the user
+plainly, for example:
 
-> This version of the MoveApps plugin converts existing R and R Shiny code
-> into MoveApps Apps, or builds an App from a description. Converting
-> Python code is not available yet. If you have R code for the same
-> analysis, I can convert that, or you can describe what the App should do
-> and I can build it in R.
+> This version of the MoveApps plugin converts existing R, R Shiny and
+> Python code into MoveApps Apps, or builds an App from a description.
+> Converting code in other languages is not available. If you have R or
+> Python code for the same analysis, I can convert that, or you can
+> describe what the App should do and I can build it in R.
 
 ## Step 3: If it is still unclear, ask once
 
@@ -123,10 +134,10 @@ Do not ask if the answer is already clear from the code or the request.
    "Your code uses `shinyApp()`, so I'll use the Shiny converter.").
 2. Write a short **hand-off brief** (one paragraph) with everything already
    known, so the next skill does not ask the user again. Include what applies:
-   - App type chosen (R Function App / Shiny App / Shinydashboard App);
+   - App type chosen (R Function App / Shiny App / Shinydashboard App);App type chosen (R Function App / Shiny App / Shinydashboard App / Python App);
      for a description without code, leave this open unless the user
      already said which type they want
-   - Source: plain R code, R Shiny code, or a description without code
+   - Source: plain R code, R Shiny code, Python code, or a description without code
      (include the user's description in their own words)
    - Input data type (e.g. `move2`, `data.frame`, `sf`)
    - Output the App should produce (data, plot, file, map …)
