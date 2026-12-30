@@ -93,6 +93,9 @@ the requirements of the IO type used by the App.
      The next App must be able to fetch this information in the same way.
    - The parameter for the track-ID column is `traj_id_col` (one documentation
      example uses `traj_id`, which is wrong).
+   - MovingPandas sorts each track by time and keeps only the first row when a
+     track has duplicate timestamps. If the source code uses or counts such
+     rows, tell the user, because the results can differ from the original script.
    - Do not silently drop or rename columns, change the projection or time
      zone, reorder data, or remove observations unless required by the App's
      intended operation.
