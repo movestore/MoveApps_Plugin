@@ -156,31 +156,17 @@ you choose the scientific method, and checks whether a similar App already
 exists in MoveApps. It then writes the analysis as R code for you to run on
 test data. When you confirm the results, it builds the App files from that
 code.
-
-
   
 ```mermaid
 flowchart TD
-    U["What the user gives"] --> R{"moveapps-router"}
-
+    R{"moveapps-router"}
     R -->|"R code"| RT{"Interactive?"}
-    R -->|"R Shiny code"| SH
-    R -->|"Description in words"| D
-    R -->|"Python code"| PY
-
-    D["build-moveapp-from-description<br/>Understand requirements<br/>Check existing Apps<br/>Agree on scientific method<br/>Check feasibility<br/>Generate and validate plain R code"]
-    D -->|"User-confirmed R code<br/>and hand-off brief"| RT
-
-    RT -->|"Non-interactive"| RF
-    RT -->|"Interactive"| SH
-
-    RF["convert-r-to-moveapp<br/>R Function App"]
-    SH["convert-shiny-to-moveapp<br/>Shiny App"]
-    PY["convert-python-to-moveapp<br/>Python App"]
-
-    RF --> RFD["RFunction.R<br/>appspec.json<br/>app-configuration.json<br/>.env<br/>README.md"]
-    SH --> SHD["ShinyModule.R<br/>appspec.json<br/>app-configuration.json<br/>README.md"]
-    PY --> PYD["app/app.py<br/>environment.yml<br/>appspec.json<br/>app-configuration.json<br/>.env<br/>tests/app/test_app.py<br/>README.md"]
+    R -->|"R Shiny code"| SH["convert-shiny-to-moveapp<br/>Shiny App"]
+    R -->|"Description"| D["build-moveapp-from-description<br/>writes R code with you"]
+    R -->|"Python code"| PY["convert-python-to-moveapp<br/>Python App"]
+    D --> RT
+    RT -->|"No"| RF["convert-r-to-moveapp<br/>R Function App"]
+    RT -->|"Yes"| SH
 ```
 
 
