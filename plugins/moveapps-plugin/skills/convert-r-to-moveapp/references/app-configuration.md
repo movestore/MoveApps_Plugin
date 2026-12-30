@@ -13,7 +13,7 @@ and follow its rules when constructing the file, including the required formatti
        - `STRING` → JSON string. Read [app-configuration.json](https://docs.moveapps.org/#/run_app_locally?id=_1-file-app-configurationjson) 
        - `INTEGER` → JSON integer
        - `DOUBLE` → JSON number
-       - `TIMESTAMP` → Read [app-configuration.json](https://docs.moveapps.org/#/run_app_locally?id=_1-file-app-configurationjson) 
+       - `INSTANT` (Date selection) → Read [app-configuration.json](https://docs.moveapps.org/#/run_app_locally?id=_1-file-app-configurationjson) 
        - `RADIOBUTTONS`, `DROPDOWN`  → show the allowed option values to the user and ask which value they want to use. Validate the selected value against the allowed options defined in `appspec.json`.
        - `MULTI_SELECTION` → JSON list of the selected option values, e.g. `["some-value", "third-value"]`, or `[]` for nothing selected. Validate each value against the allowed options defined in `appspec.json`. Read [Multi selection](https://docs.moveapps.org/#/appspec/current/settings/multi_selection).
        - `CHECKBOX` → JSON boolean. The value must be either true or false. It cannot be a string, such as "False".
