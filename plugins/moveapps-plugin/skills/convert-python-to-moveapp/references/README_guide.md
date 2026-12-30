@@ -13,9 +13,8 @@
   3. Do not invent or guess a repository URL.
   4. After generating the README, inform the user that the repository URL still needs to be added if it was unavailable.
 - **Description** (the text under `## Description`): one or two sentences
-  saying what the App does. Tell the user to use the same text as `description` in
-  `appspec.json`, because it may also be used as the App description when the
-  App is submitted to MoveApps.
+  saying what the App does. Tell the user to use the same text as the App
+  description when they initialize the App in MoveApps.
 - **Documentation** (the text directly under `## Documentation`, before
   `### Application scope`): explain in plain, everyday language what the App
   does with the data and what it is used for, so that anybody can understand
