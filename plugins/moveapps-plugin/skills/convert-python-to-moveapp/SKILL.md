@@ -732,11 +732,6 @@ If resolving the inconsistency also requires changing an earlier deliverable,
 do not silently regenerate that deliverable unless the user requested it.
 Tell the user which earlier deliverable needs to be updated.
 
-If you can run commands and the user's template folder and Conda environment
-are available, offer to run `python sdk.py` and the unit tests for them. Run
-them only if the user agrees, and report the real results. Never say that the
-App was tested if it was not.
-
 Finally, present only the deliverable or deliverables requested by the user,
 each in its own clearly labeled fenced code block.
 
@@ -755,3 +750,7 @@ After all seven deliverables are complete, tell the user to:
    (runtime environment **Python** and the agreed IO types, which cannot be
    changed later), submit a version, test it as `TRIAL` and approve it.
 
+If you can run commands and the user's template folder and Conda environment
+are available, offer to run `python sdk.py` and the unit tests for them. Run
+them only if the user agrees, and report the real results. Never say that the
+App was tested if it was not.
